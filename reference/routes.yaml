@@ -1,0 +1,29 @@
+# HULK Relay Router Configuration v0.1
+# task_type -> model mapping with cost flags
+
+routes:
+  code:
+    model: claude-code
+    paid: true
+    description: "Code generation and refactoring tasks"
+    
+  research:
+    model: kimi-k2
+    paid: true
+    description: "Deep research and analysis tasks"
+    
+  verify:
+    model: dolphin-llama3
+    paid: false
+    description: "Verification and testing tasks"
+    
+  summarize:
+    model: phi3.5
+    paid: false
+    description: "Summarization and condensation tasks"
+
+# Default fallback if task_type not matched
+default:
+  model: phi3.5
+  paid: false
+  description: "Default local model for unknown task types"

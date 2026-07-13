@@ -1,0 +1,135 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "HULK Relay Work Order v0.1",
+  "description": "Standardized work-order handoff between AI models",
+  "type": "object",
+  "required": ["work_order"],
+  "properties": {
+    "work_order": {
+      "type": "object",
+      "required": ["id", "created_at", "task", "status", "chain", "context_summary", "outputs", "next_step", "metrics"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^task-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "description": "Unique identifier for this work order"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO8601 timestamp when work order was created"
+        },
+        "task": {
+          "type": "string",
+          "description": "One-line objective of the work order"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "in_progress", "blocked", "complete"],
+          "description": "Current status of the work order"
+        },
+        "current_ai": {
+          "type": ["string", "null"],
+          "description": "Model currently assigned to this work order"
+        },
+        "chain": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "Ordered list of models in the processing chain"
+        },
+        "context_summary": {
+          "type": "object",
+          "required": ["objective", "constraints", "inputs"],
+          "properties": {
+            "objective": {
+              "type": "string",
+              "description": "Clear statement of what needs to be done"
+            },
+            "constraints": {
+              "type": "array",
+              "items": {"type": "string"},
+              "description": "List of constraints or limitations"
+            },
+            "inputs": {
+              "type": "object",
+              "description": "Key-value inputs for the task"
+            }
+          }
+        },
+        "outputs": {
+          "type": "object",
+          "required": ["files", "summary", "blockers", "confidence"],
+          "properties": {
+            "files": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["path", "type", "ready"],
+                "properties": {
+                  "path": {"type": "string"},
+                  "type": {"type": "string"},
+                  "ready": {"type": "boolean"}
+                }
+              }
+            },
+            "summary": {
+              "type": "string",
+              "description": "Summary of work completed so far"
+            },
+            "blockers": {
+              "type": "array",
+              "items": {"type": "string"},
+              "description": "List of blocking issues"
+            },
+            "confidence": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1.0,
+              "description": "Confidence score from 0.0 to 1.0"
+            }
+          }
+        },
+        "next_step": {
+          "type": "object",
+          "required": ["ai", "action", "context_to_pass"],
+          "properties": {
+            "ai": {
+              "type": "string",
+              "description": "Next AI model to handle this work order"
+            },
+            "action": {
+              "type": "string",
+              "description": "Action the next AI should take"
+            },
+            "context_to_pass": {
+              "type": "array",
+              "items": {"type": "string"},
+              "description": "List of context keys to pass forward"
+            }
+          }
+        },
+        "metrics": {
+          "type": "object",
+          "required": ["tokens_used", "elapsed_sec", "cost_usd"],
+          "properties": {
+            "tokens_used": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Total tokens consumed"
+            },
+            "elapsed_sec": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Time elapsed in seconds"
+            },
+            "cost_usd": {
+              "type": "number",
+              "minimum": 0.0,
+              "description": "Estimated cost in USD"
+            }
+          }
+        }
+      }
+    }
+  }
+}
