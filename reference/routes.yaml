@@ -1,29 +1,35 @@
-# HULK Relay Router Configuration v0.1
+# HULK Relay Router Configuration v0.2
 # task_type -> model mapping with cost flags
+# Every model below is a VERIFIED alias on the :4000 proxy (2026-07-12)
 
 routes:
   code:
-    model: claude-code
+    model: claude-sonnet
     paid: true
     description: "Code generation and refactoring tasks"
-    
+
   research:
     model: kimi-k2
     paid: true
     description: "Deep research and analysis tasks"
-    
+
   verify:
     model: dolphin-llama3
     paid: false
     description: "Verification and testing tasks"
-    
+
   summarize:
-    model: phi3.5
+    model: dolphin3
     paid: false
-    description: "Summarization and condensation tasks"
+    description: "Summarization and condensation (dolphin3:8b — phi3.5 drifted off-instruction)"
+
+  vision:
+    model: llava
+    paid: false
+    description: "Image understanding tasks"
 
 # Default fallback if task_type not matched
 default:
-  model: phi3.5
+  model: dolphin3
   paid: false
   description: "Default local model for unknown task types"
